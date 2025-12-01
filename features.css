@@ -1,0 +1,70 @@
+.navbar {
+    margin-bottom: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.navbar li a {
+    font-weight: bold;
+    font-size: 30px;
+    text-shadow:     
+    -1px -1px 0 white, /* Top-left shadow */
+    1px -1px 0 white,  /* Top-right shadow */
+    -1px 1px 0 white,  /* Bottom-left shadow */
+    1px 1px 0 white;   /* Bottom-right shadow */
+}
+
+h1, h2 {
+    font-weight: bold;
+}
+p {
+    font-size: 16px;
+}
+
+#logo {
+    width: 120%;
+    height: 85px;
+}
+
+.navbarText {
+    text-decoration: none;
+    color: black;
+}
+
+.navButton {
+    font-size: 30px;
+}
+
+.jumbotron {
+    height: 600px;
+}
+.jumboPic {
+    position: absolute;
+    top:0;
+    object-fit: cover;
+    height: 85%;
+    width: 100%;
+    opacity: 0.10;
+    z-index: -1;
+}
+
+.jumbotronBox {
+    text-align: center;
+    z-index: 2;
+}
+
+.jumboText{
+    padding-top: 5px;
+    margin-bottom: 40px;
+    font-size: 80px;
+    font-family: 'Arial Black', sans-serif;
+    font-weight: bolder;
+}
+.jumboText2 {
+    padding-top: 140px;
+    font-size: 23px;
+}
+
+
