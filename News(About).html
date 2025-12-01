@@ -59,201 +59,172 @@
       display: block;
       width: 100%;
     }
-
-    @import url("https://fonts.googleapis.com/css?family=Cardo:400i|Rubik:400,700&display=swap");
-:root {
-  --d: 700ms;
-  --e: cubic-bezier(0.19, 1, 0.22, 1);
-  --font-sans: "Rubik", sans-serif;
-  --font-serif: "Cardo", serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  height: 100%;
-}
-
-body {
-  display: grid;
-  place-items: center;
-}
-
-.page-content {
-  display: grid;
-  grid-gap: 1rem;
-  padding: 1rem;
-  max-width: 1024px;
-  margin: 0 auto;
-  font-family: var(--font-sans);
-}
-@media (min-width: 600px) {
-  .page-content {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (min-width: 800px) {
-  .page-content {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.card {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  padding: 1rem;
-  width: 100%;
+    body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 40px 20px;
+  background-color: #f4f4f4;
   text-align: center;
-  color: whitesmoke;
-  background-color: whitesmoke;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1), 0 2px 2px rgba(0, 0, 0, 0.1), 0 4px 4px rgba(0, 0, 0, 0.1), 0 8px 8px rgba(0, 0, 0, 0.1), 0 16px 16px rgba(0, 0, 0, 0.1);
-}
-@media (min-width: 600px) {
-  .card {
-    height: 350px;
-  }
-}
-.card:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 110%;
-  background-size: cover;
-  background-position: 0 0;
-  transition: transform calc(var(--d) * 1.5) var(--e);
-  pointer-events: none;
-}
-.card:after {
-  content: "";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 200%;
-  pointer-events: none;
-  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.009) 11.7%, rgba(0, 0, 0, 0.034) 22.1%, rgba(0, 0, 0, 0.072) 31.2%, rgba(0, 0, 0, 0.123) 39.4%, rgba(0, 0, 0, 0.182) 46.6%, rgba(0, 0, 0, 0.249) 53.1%, rgba(0, 0, 0, 0.32) 58.9%, rgba(0, 0, 0, 0.394) 64.3%, rgba(0, 0, 0, 0.468) 69.3%, rgba(0, 0, 0, 0.54) 74.1%, rgba(0, 0, 0, 0.607) 78.8%, rgba(0, 0, 0, 0.668) 83.6%, rgba(0, 0, 0, 0.721) 88.7%, rgba(0, 0, 0, 0.762) 94.1%, rgba(0, 0, 0, 0.79) 100%);
-  transform: translateY(-50%);
-  transition: transform calc(var(--d) * 2) var(--e);
-}
-.card:nth-child(1):before {
-  background-image: url(https://images.unsplash.com/photo-1517021897933-0e0319cfbc28?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=400&fit=max&ixid=eyJhcHBfaWQiOjE0NTg5fQ);
-}
-.card:nth-child(2):before {
-  background-image: url(https://images.unsplash.com/photo-1533903345306-15d1c30952de?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=400&fit=max&ixid=eyJhcHBfaWQiOjE0NTg5fQ);
-}
-.card:nth-child(3):before {
-  background-image: url(https://images.unsplash.com/photo-1545243424-0ce743321e11?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=400&fit=max&ixid=eyJhcHBfaWQiOjE0NTg5fQ);
-}
-.card:nth-child(4):before {
-  background-image: url(https://images.unsplash.com/photo-1531306728370-e2ebd9d7bb99?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=400&fit=max&ixid=eyJhcHBfaWQiOjE0NTg5fQ);
 }
 
-.content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+.section-title {
+  font-size: 24px;
+  margin: 60px 0 20px 0;
+  font-weight: bold;
+  padding-top: 40px;
+}
+
+#container {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 20px;
+  justify-content: center;
   align-items: center;
-  width: 100%;
-  padding: 1rem;
-  transition: transform var(--d) var(--e);
-  z-index: 1;
-}
-.content > * + * {
-  margin-top: 1rem;
 }
 
-.title {
-  font-size: 1.3rem;
-  font-weight: bold;
-  line-height: 1.2;
-}
-
-.copy {
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  font-style: italic;
-  line-height: 1.35;
-}
-
-.btn {
+.box {
+  position: relative;
+  width: 320px;
+  min-height: 220px;
+  border-radius: 8px;
+  overflow: hidden;
   cursor: pointer;
-  margin-top: 1.5rem;
-  padding: 0.75rem 1.5rem;
-  font-size: 0.65rem;
-  font-weight: bold;
-  letter-spacing: 0.025rem;
-  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   color: white;
-  background-color: black;
-  border: none;
-}
-.btn:hover {
-  background-color: #0d0d0d;
-}
-.btn:focus {
-  outline: 1px dashed yellow;
-  outline-offset: 3px;
+  transition: transform 0.3s ease;
 }
 
-@media (hover: hover) and (min-width: 600px) {
-  .card:after {
-    transform: translateY(0);
-  }
+.box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
 
-  .content {
-    transform: translateY(calc(100% - 4.5rem));
-  }
-  .content > *:not(.title) {
-    opacity: 0;
-    transform: translateY(1rem);
-    transition: transform var(--d) var(--e), opacity var(--d) var(--e);
-  }
+.box:hover img {
+  filter: brightness(50%);
+  transform: scale(1.05);
+}
 
-  .card:hover,
-.card:focus-within {
+.box-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 20px); /* start slightly below */
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  padding: 15px;
+  text-align: center;
+  max-width: 90%;
+  max-height: 90%;
+  word-wrap: break-word;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.5em;
+}
+
+.box:hover .box-text {
+  opacity: 1;
+  transform: translate(-50%, -50%); /* slide to center */
+}
+
+/* Grid positioning for diamond layout */
+#box1 { grid-column: 1; grid-row: 1; }
+#box2 { grid-column: 2; grid-row: 1; }
+#box3 { grid-column: 1 / span 2; grid-row: 2; justify-self: center; }
+#box4 { grid-column: 1; grid-row: 3; }
+#box5 { grid-column: 2; grid-row: 3; }
+
+/* About section + overlayed small pics */
+.Aboutbg {
+    width: 100%;
+    height: 500px;
+    position: relative;
+    display: flex;
     align-items: center;
-  }
-  .card:hover:before,
-.card:focus-within:before {
-    transform: translateY(-4%);
-  }
-  .card:hover:after,
-.card:focus-within:after {
-    transform: translateY(-50%);
-  }
-  .card:hover .content,
-.card:focus-within .content {
-    transform: translateY(0);
-  }
-  .card:hover .content > *:not(.title),
-.card:focus-within .content > *:not(.title) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: calc(var(--d) / 8);
-  }
-
-  .card:focus-within:before, .card:focus-within:after,
-.card:focus-within .content,
-.card:focus-within .content > *:not(.title) {
-    transition-duration: 0s;
-  }
+    justify-content: center;
+    overflow: hidden;
 }
+/* background image that fills the Aboutbg area */
+.aboutPic {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0.7;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* each overlay wrapper: make positioned so top/left/right/bottom work */
+.pics {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* image inside the wrapper */
+.pics img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* caption that belongs to the small pic */
+.pic-text {
+  position: absolute;
+  top: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.25s ease, top 0.25s ease, transform 0.25s ease;
+  padding: 6px 8px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.2;
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* hover behaviour for each small pic */
+.pics:hover .pic-text {
+  opacity: 1;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.pics:hover img {
+  filter: brightness(50%);
+  transform: scale(1.05);
+}
+
+/* position each wrapper (adjust values as desired) */
+.pics.pic1 { top: 40px; left: 300px; }
+.pics.pic2 { top: 60px; right: 300px; }
+.pics.pic3 { bottom: 75px; right: 200px; }
+.pics.pic4 { bottom: 40px; left: 220px; }
+.pics.pic5 { bottom: 80px; }
+
   </style>
 
     </head>
 
     <body>
         <header>
-            <nav
-                class="navbar navbar-expand-lg"
-            >
+            <nav class="navbar navbar-expand-lg">
                 <div class="container">
                     <a class="navbar-brand" href="#"><img id="logo" src ="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Pok%C3%A9mon_Trading_Card_Game_logo.svg/2560px-Pok%C3%A9mon_Trading_Card_Game_logo.svg.png" alt="Logo"></a>
                     <button
@@ -344,13 +315,86 @@ body {
                         style="margin-left: 13vw;"
                     
                     >About Us!</h1>
-                    <p class="jumboText2 w-100">This project would not come to life without...</p>
+                    <div class="jumboText2 w-100">This project would not come to life without...</div>
                 </div>
             </div>
 
             <div class="spacer">
-
             </div>
+
+            <!-- corrected Aboutbg: each small pic + its caption wrapped in .pics and positioned -->
+            <div class="Aboutbg">
+                <img class="aboutPic" src="https://static.wikia.nocookie.net/pokemon/images/3/39/Pokemon-FL-SafariZone-CenterArea.png/revision/latest?cb=20100312142334" alt="background">
+
+                <div class="pics pic1">
+                    <img src="https://static.wikia.nocookie.net/pkmnshuffle/images/f/ff/Rowlet.png/revision/latest?cb=20170409221509" alt="Rowlet">
+                    <div class="pic-text">CJ Juan</div>
+                </div>
+
+                <div class="pics pic2">
+                    <img src="https://static.wikia.nocookie.net/pkmnshuffle/images/a/ab/Lickitung.png/revision/latest?cb=20170407192247" alt="Lickitung">
+                    <div class="pic-text">Sid Salvador</div>
+                </div>
+
+                <div class="pics pic3">
+                    <img src="https://static.wikia.nocookie.net/pkmnshuffle/images/3/3c/Lotad.png/revision/latest?cb=20170407224502" alt="Lotad">
+                    <div class="pic-text">Gabby Castillo</div>
+                </div>
+
+                <div class="pics pic4">
+                    <img src="https://static.wikia.nocookie.net/pkmnshuffle/images/b/b7/Musharna.png/revision/latest?cb=20170409032144" alt="Musharna">
+                    <div class="pic-text">Max Sanggueza</div>
+                </div>
+
+                <div class="pics pic5">
+                    <img src="https://static.wikia.nocookie.net/pkmnshuffle/images/6/64/Probopass.png/revision/latest?cb=20170409020426" alt="Probopass">
+                    <div class="pic-text">Achim Lumague</div>
+                </div>
+            </div>
+
+        <div class="section-title"><b>Who we are</b></div>
+<div id="container">
+  <div class="box" id="box1">
+    <img src="https://www.pokemon.com/static-assets/content-assets/cms2/img/cards/web/ME02/ME02_EN_14.png" alt="Box 1">
+    <div class="box-text">
+      We are a licensed distributor for the Pokemon Trading Card Game by The Pokemon Company International (TPGi).
+    </div>
+  </div>
+
+  <div class="box" id="box2">
+    <img src="https://www.pokemon.com/static-assets/content-assets/cms2/img/cards/web/ME02/ME02_EN_17.png" alt="Box 2">
+    <div class="box-text">
+      We are officially sponsored and backed, we are an independent company that makes the card trading and purchasing experience simple from the comfort of your home.
+    </div>
+  </div>
+</div>
+
+<div class="section-title">What we do</div>
+<div id="container">
+  <div class="box" id="box3">
+    <img src="https://www.pokemon.com/static-assets/content-assets/cms2/img/cards/web/ME02/ME02_EN_56.png" alt="Box 3">
+    <div class="box-text">
+      We are the best place to buy the latest set releases for the Pokemon TCG with the best prices and the best services all for you. With just a few clicks, your purchase will be on the way to you in no time.
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Why we are</div>
+<div id="container">
+  <div class="box" id="box4">
+    <img src="https://www.pokemon.com/static-assets/content-assets/cms2/img/cards/web/ME02/ME02_EN_125.png" alt="Box 4">
+    <div class="box-text">
+      We strive for an experience that is both comforting and enjoyable. Leave it to us to take your purchase from here to there in no time with no trouble.
+    </div>
+  </div>
+
+  <div class="box" id="box5">
+    <img src="https://www.pokemon.com/static-assets/content-assets/cms2/img/cards/web/ME02/ME02_EN_108.png" alt="Box 5">
+    <div class="box-text">
+      As a representative of The Pokemon Company International (TPCi), we uphold values reflecting those of the TPCi, to further the reach of this beloved game across the globe. Quality is assured for our customers as your Passion is what gives life to each release.
+    </div>
+  </div>
+</div>
             
             <!--Slider-->
             
@@ -365,4 +409,3 @@ body {
     
     </body>
 </html>
-
